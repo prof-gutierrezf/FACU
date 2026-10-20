@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Foro de debates sobre educación, lectura y ciencia de Prof Facundo Gutierrez en la web.">
+  <meta name="keywords" content="Facundo Gutierrez, Profesor Facundo Gutierrez, Prof Facundo Gutierrez, foro educativo, debates, lectura, ciencia, educación, foro de debates, comunidad educativa, preguntas, conversación, intercambio de ideas, pensamiento crítico">
+  <meta name="author" content="Facundo Gutierrez">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://www.facundogutierrez.website/redes.html#foro">
+  <title>Facundo Gutierrez | Foro de educación y ciencia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/facu-logo-2.png">
+  <link rel="stylesheet" href="styles.css?v=20261020">
+</head>
+<body>
+  <nav class="nav container">
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/facu-logo-2.png" alt="" aria-hidden="true"><span>Prof Facundo Gutierrez<br><em>en la web</em></span></a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <div class="nav-links"><a href="index.html">Inicio</a><a href="index.html#biblioteca">Biblioteca</a><a href="alumnos.html">Alumnos</a><a class="active" href="redes.html">Temas de interés</a></div>
+    <a class="instagram-link" data-instagram href="#" target="_blank" rel="noreferrer">◎ <span data-instagram-handle>@prof_gutierrezf</span></a>
+  </nav>
+
+  <header class="page-header forum-header">
+    <div class="container forum-header-inner">
+      <div>
+        <p class="kicker">Foro de debates</p>
+        <h1>Las ideas se<br>vuelven conversación.</h1>
+        <p>Preguntá, argumentá y escuchá otras miradas sin publicar información personal.</p>
+      </div>
+      <img class="forum-portrait" src="assets/fotos/foro-sin-fondo.png?v=20260727" alt="Prof. Facundo Gutierrez">
+    </div>
+  </header>
+
+  <main class="container forum-hub">
+    <section class="forum-toolbar" aria-label="Buscar y filtrar debates">
+      <label class="sr-only" for="forum-search">Buscar debates</label>
+      <input id="forum-search" type="search" placeholder="Buscar un tema">
+      <label class="sr-only" for="forum-filter">Filtrar por categoría</label>
+      <select id="forum-filter"><option value="">Todas las categorías</option></select>
+      <button class="button button-dark" id="new-topic-button" type="button">Abrir debate <span>→</span></button>
+    </section>
+
+    <div class="forum-workspace">
+      <aside class="forum-sidebar" aria-label="Temas de debate">
+        <div class="forum-sidebar-heading"><strong>Debates activos</strong><span id="forum-topic-count"></span></div>
+        <div id="forum-topic-list" class="forum-topic-list" role="list"></div>
+      </aside>
+
+      <section id="forum-thread" class="forum-thread" aria-live="polite" aria-label="Conversación seleccionada"></section>
+    </div>
+    <p id="forum-feedback" class="feedback forum-feedback" aria-live="polite"></p>
+    <p class="empty-note forum-note">Los perfiles y debates iniciales son ejemplos ilustrativos. Las publicaciones nuevas se guardan en este navegador; para compartirlas entre todas las personas, habrá que conectar el foro a una base de datos.</p>
+  </main>
+
+  <dialog id="forum-topic-dialog" class="forum-dialog" aria-labelledby="forum-dialog-title">
+    <form id="forum-topic-form" class="forum-compose" novalidate>
+      <div class="dialog-heading"><div><p class="kicker">Nuevo debate</p><h2 id="forum-dialog-title">Abrí una pregunta.</h2></div><button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar">×</button></div>
+      <label for="topic-title">Título</label>
+      <input id="topic-title" maxlength="120" placeholder="La pregunta que querés debatir" required>
+      <label for="topic-tag">Categoría</label>
+      <input id="topic-tag" maxlength="40" placeholder="Por ejemplo: Ciencia y ética" required>
+      <label for="topic-message">Tu aporte inicial</label>
+      <textarea id="topic-message" maxlength="700" placeholder="Contá por qué te interesa esta pregunta" required></textarea>
+      <p class="forum-privacy">No publiques información personal ni datos sensibles.</p>
+      <button class="button button-dark" type="submit">Publicar debate <span>→</span></button>
+    </form>
+  </dialog>
+
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="index.html"><img class="brand-logo" src="assets/facu-logo-2.png" alt="" aria-hidden="true"><span>Prof Facundo Gutierrez<br><em>en la web</em></span></a><p>Leer, pensar y compartir.</p><div class="footer-networks"><a class="footer-network-link" href="https://gutixchannel.com" target="_blank" rel="noreferrer" aria-label="Abrir gutixchannel.com"><img class="footer-network-logo" src="assets/the-cientific-network.png" alt="The Cientific Network"></a><a class="footer-network-link" href="https://www.youtube.com/@gutixchannel" target="_blank" rel="noreferrer" aria-label="Abrir GutixChannel en YouTube"><img class="footer-network-logo" src="assets/gutixchannel.png" alt="GutixChannel"></a><a class="footer-network-link footer-network-link-radio" href="https://laredcientifica.stream" target="_blank" rel="noreferrer" aria-label="Abrir Radio La Red Científica"><img class="footer-network-logo" src="assets/la-red-cientifica-radio.gif" alt="Radio La Red Científica"></a><a class="footer-network-link footer-network-link-podcast" href="https://gutixchannel.site" target="_blank" rel="noopener noreferrer" aria-label="Abrir La Red Científica Podcasts"><img class="footer-network-logo" src="assets/la-red-cientifica-podcasts.gif" alt="La Red Científica Podcasts" loading="lazy"></a><a class="footer-network-link" href="https://laredcientifica.com" target="_blank" rel="noreferrer" aria-label="Abrir laredcientifica.com"><img class="footer-network-logo" src="assets/la-red-cientifica-presentacion.gif" alt="laredcientifica.com"></a></div><a data-instagram href="#" target="_blank" rel="noreferrer"><span data-instagram-handle>@prof_gutierrezf</span></a></div></footer>
+  <script src="content.js?v=20261020-radio"></script><script src="script.js"></script>
+</body>
+</html>
