@@ -2,6 +2,18 @@
   const content = window.siteContent || {};
   const $ = (selector) => document.querySelector(selector);
   const safe = (value) => String(value || "").replace(/[&<>\"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
+  const newsUrl = (value, slug) => {
+    try {
+      const url = new URL(value);
+      if (url.protocol !== "http:" && url.protocol !== "https:") return "https://laredcientifica.com/";
+      const articleSlug = String(slug || url.searchParams.get("slug") || url.pathname.split("/").filter(Boolean).pop() || "").trim();
+      return articleSlug && articleSlug !== "articulo.html"
+        ? `https://laredcientifica.com/articulo.html?slug=${encodeURIComponent(articleSlug)}`
+        : "https://laredcientifica.com/";
+    } catch {
+      return "https://laredcientifica.com/";
+    }
+  };
 
   const photoRibbon = $(".hero-collage[data-photo-version]");
   if (photoRibbon) {
@@ -170,6 +182,12 @@
       </div>`;
     });
   }
+  function addShopFooterLink() {
+    document.querySelectorAll(".footer-networks").forEach((networks) => {
+      if (networks.querySelector(".footer-network-link-shop")) return;
+      networks.insertAdjacentHTML("beforeend", `<a class="footer-network-link footer-network-link-shop" href="https://laredcientifica.fans/" target="_blank" rel="noopener noreferrer" aria-label="Abrir La Red Científica SHOP"><img class="footer-network-logo" src="assets/la-red-cientifica-shop.gif" alt="La Red Científica SHOP"></a>`);
+    });
+  }
   function bookFormat(book) { const explicit = String(book.format || "").toUpperCase(); if (/DOC|WORD/.test(explicit)) return "WORD"; if (explicit.includes("EPUB")) return "EPUB"; if (explicit.includes("PDF")) return "PDF"; const source = `${book.url || ""} ${book.title || ""}`.toLowerCase(); if (/\.docx?(\b|[?#])/.test(source)) return "WORD"; if (/\.epub(\b|[?#])/.test(source)) return "EPUB"; return "PDF"; }
   function subjectForBook(book) {
     const value = `${book.title || ""} ${book.category || ""}`.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -228,7 +246,7 @@
   }
   function openBook(book) { const dialog = $("#book-dialog"), target = $("#book-dialog-content"); if (!dialog || !book) return; target.innerHTML = `<div class="dialog-book"><span class="cover-type">${safe(book.category)}</span><h2>${safe(book.title)}</h2><p class="author">${safe(book.author)}</p><blockquote>“${safe(book.excerpt)}”</blockquote><p>${safe(book.description)}</p><p><b>Lectura de muestra.</b> Podés sumar el enlace al material o la ficha completa editando <code>content.js</code>.</p></div>`; dialog.showModal(); }
   function renderTopics(target, limit) { const element = $(target); if (!element) return; const topics = limit ? content.forumTopics.slice(0, limit) : content.forumTopics; element.innerHTML = topics.map((topic) => `<article class="topic"><div><span class="topic-tag">${safe(topic.tag)}</span><h3>${safe(topic.title)}</h3><small>Inició ${safe(topic.author)}</small></div><span class="topic-replies">${safe(topic.replies)} respuestas</span><a class="text-link" href="redes.html#foro" aria-label="Abrir tema">↗</a></article>`).join(""); }
-  function renderNews(items = content.news) { const list = $("#news-list"); if (!list || !items) return; list.innerHTML = items.map((item, index) => `<article class="news-item"><span class="news-number">${String(index + 1).padStart(2, "0")}</span><img class="news-thumbnail" src="${safe(item.image)}" alt="" loading="lazy"><div><span class="topic-tag">${safe(item.category)}</span><h2>${safe(item.title)}</h2><p>${safe(item.excerpt)}</p></div><div class="news-action"><time>${safe(item.date)}</time><a class="text-link" href="${safe(item.url)}" target="_blank" rel="noreferrer">Leer nota <span>→</span></a></div></article>`).join(""); }
+  function renderNews(items = content.news) { const list = $("#news-list"); if (!list || !items) return; list.innerHTML = items.map((item, index) => { const url = newsUrl(item.url); return `<article class="news-item"><span class="news-number">${String(index + 1).padStart(2, "0")}</span><a class="news-thumbnail-link" href="${safe(url)}" target="_blank" rel="noopener noreferrer" aria-label="Leer ${safe(item.title)}"><img class="news-thumbnail" src="${safe(item.image)}" alt="" loading="lazy"></a><div><span class="topic-tag">${safe(item.category)}</span><a class="news-title-link" href="${safe(url)}" target="_blank" rel="noopener noreferrer"><h2>${safe(item.title)}</h2></a><p>${safe(item.excerpt)}</p></div><div class="news-action"><time>${safe(item.date)}</time><a class="text-link" href="${safe(url)}" target="_blank" rel="noopener noreferrer">Leer nota <span>→</span></a></div></article>`; }).join(""); }
   let newsLoading = false;
   let newsRefreshStarted = false;
   async function loadLatestNews() {
@@ -245,7 +263,7 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch("https://public-api.wordpress.com/rest/v1.1/sites/laredcientifica.wordpress.com/posts/?number=10&order=DESC&order_by=date&fields=title,URL,date,excerpt,content,featured_image,categories", { cache: "no-store", signal: controller.signal });
+      const response = await fetch("https://public-api.wordpress.com/rest/v1.1/sites/laredcientifica.wordpress.com/posts/?number=10&order=DESC&order_by=date&fields=title,URL,slug,date,excerpt,content,featured_image,categories", { cache: "no-store", signal: controller.signal });
       if (!response.ok) throw new Error("No se pudieron cargar las novedades.");
       const data = await response.json();
       const fallbackImages = (content.news || []).map((item) => item.image).filter(Boolean);
@@ -256,13 +274,12 @@
         const entryImage = parser.parseFromString(post.content || "", "text/html").querySelector("img")?.src;
         const url = new URL(post.URL);
         if (url.protocol !== "https:" && url.protocol !== "http:") throw new Error("Enlace de publicaci?n inv?lido.");
-        url.protocol = "https:";
         return {
           title: plainText(post.title),
           date: new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Argentina/Buenos_Aires" }).format(new Date(post.date)),
           category: category && category.name !== "Sin categor?a" ? plainText(category.name) : "Ciencia",
           excerpt: plainText(post.excerpt).replace(/[?]+$/, "") || "Acced? a la nota completa en La Red Cient?fica.",
-          url: url.href,
+          url: newsUrl(url.href, post.slug),
           image: post.featured_image || entryImage || fallbackImages[index % fallbackImages.length] || "assets/la-red-cientifica-presentacion.gif"
         };
       });
@@ -430,7 +447,7 @@
       });
     }
   }
-  document.addEventListener("DOMContentLoaded", () => { setLinks(); hydrateSocialPreviews(); renderBookRibbon(); renderBooks(); renderTopics("#home-forum-list", 3); loadLatestNews(); initForum(); initLanguageSelector(); initMobileDrawer(); const dialog = $("#book-dialog"); if (dialog) { $(".dialog-close").addEventListener("click", () => dialog.close()); dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); }); } });
+  document.addEventListener("DOMContentLoaded", () => { setLinks(); addShopFooterLink(); hydrateSocialPreviews(); renderBookRibbon(); renderBooks(); renderTopics("#home-forum-list", 3); loadLatestNews(); initForum(); initLanguageSelector(); initMobileDrawer(); const dialog = $("#book-dialog"); if (dialog) { $(".dialog-close").addEventListener("click", () => dialog.close()); dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); }); } });
 })();
 
 (function () {
