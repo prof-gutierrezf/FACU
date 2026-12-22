@@ -339,9 +339,11 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.055em;line-h
 .donation-button+.kicker{margin-top:54px}
 .news-header{position:relative;padding:34px 0 0;overflow:hidden}
 .news-header-inner{display:grid;grid-template-columns:minmax(0,1fr) 360px;align-items:end;gap:55px}
+.news-header-link{color:inherit;text-decoration:none}
+.news-header-link:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
 .news-header-inner>div{padding:28px 0 65px}
 .news-portrait{display:block;width:100%;height:330px;object-fit:contain;object-position:center bottom}
-.news-page{padding:62px 0 95px}
+.news-page{padding-block:62px 95px}
 .news-whatsapp-banner{display:block;width:100%;margin:0 auto 42px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--cream);line-height:0;transition:transform .2s,box-shadow .2s}
 .news-whatsapp-banner:hover,.news-whatsapp-banner:focus-visible{transform:translateY(-2px);box-shadow:0 10px 22px rgba(24,42,50,.12);outline:none}
 .news-whatsapp-banner img{display:block;width:100%;height:auto}
@@ -359,7 +361,7 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.055em;line-h
 .news-action{display:grid;justify-items:start;gap:20px;padding-top:3px}
 .news-action time{color:var(--muted);font-size:12px;line-height:1.4}
 .news-action .text-link{white-space:nowrap}
-.forum-hub{padding:44px 0 90px}
+.forum-hub{padding-block:44px 90px}
 .forum-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 210px auto;gap:12px;align-items:center;margin-bottom:22px}
 .forum-toolbar select{height:48px}
 .forum-workspace{display:grid;grid-template-columns:minmax(260px,.7fr) minmax(0,1.7fr);border:1px solid var(--line);min-height:670px}
@@ -555,6 +557,21 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.055em;line-h
   .author-framed-photo img{height:310px}
   .author-books-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media(max-width:600px){
+  .section.container{padding-inline:clamp(14px,3vw,40px)}
+  .news-header-inner{grid-template-columns:minmax(0,1fr);gap:0}
+  .news-header-inner>div{min-width:0;padding:25px 0 8px}
+  .news-portrait{width:min(100%,330px);height:280px;justify-self:center}
+  .news-page-top{align-items:start;flex-direction:column;gap:12px}
+  .news-item{grid-template-columns:32px minmax(0,1fr);gap:12px}
+  .news-thumbnail-link{grid-column:2;min-width:0}
+  .news-thumbnail{display:block;width:100%;height:auto;aspect-ratio:16/9}
+  .news-item>div:nth-of-type(1),.news-action{grid-column:2;min-width:0}
+  .news-action{flex-wrap:wrap;gap:12px}
+  .news-item h2,.video-card h3{overflow-wrap:anywhere}
+  .text-link{min-height:44px;align-content:center}
+  .footer-networks{flex:0 0 100%;justify-content:center}
+}
 @media(max-width:560px){
   .friendly-page-banner{grid-template-columns:1fr;gap:15px;min-height:0;padding:21px}
   .friendly-page-banner>b{grid-column:auto;width:100%;justify-content:center}
@@ -610,7 +627,7 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.055em;line-h
   .news-header-inner>div{padding:25px 0 8px}
   .news-portrait{width:min(100%,330px);height:280px;justify-self:center}
   .news-item{grid-template-columns:42px minmax(0,1fr);gap:12px}
-  .news-thumbnail{grid-column:2;width:100%;height:170px}
+  .news-thumbnail{width:100%;height:auto;aspect-ratio:16/9}
   .news-item>div:nth-of-type(1){grid-column:2}
   .news-action{grid-column:2;flex-wrap:wrap}
   .forum-toolbar{grid-template-columns:1fr}
