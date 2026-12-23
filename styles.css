@@ -184,7 +184,10 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.055em;line-h
 .about-principles li{position:relative;padding:15px 17px 15px 43px;background:var(--cream);border-left:3px solid var(--coral);font-weight:600;line-height:1.45}
 .about-principles li::before{content:"✓";position:absolute;left:17px;color:var(--coral)}
 .about-article blockquote{margin:35px 0 0;padding:28px 30px;background:var(--ink);color:#fff;font:600 25px/1.4 "Playfair Display",serif;box-shadow:10px 11px 0 var(--sky)}
-.about-sidebar{position:sticky;top:25px;min-width:0}
+.about-sidebar{min-width:0}
+.about-covers{display:grid;gap:24px;margin-top:24px}
+.about-covers a{width:min(100%,285px);justify-self:center}
+.about-covers img{display:block;width:100%;height:auto}
 .about-aside{padding:28px;background:var(--cream);border:1px solid var(--line);box-shadow:10px 11px 0 #182a3212}
 .about-aside dl{margin:23px 0 28px}
 .about-aside dl div{padding:15px 0;border-top:1px solid var(--line)}
@@ -519,11 +522,11 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.055em;line-h
   .subject-menu{grid-template-columns:repeat(3,minmax(0,1fr))}
   .book-cover{height:235px}
   .student-banner-inner,.support,.contact-layout,.forum-workspace{grid-template-columns:1fr}
-  .about-layout{grid-template-columns:1fr;gap:48px}
+  .about-layout{grid-template-columns:minmax(0,1fr);gap:48px;justify-items:center;overflow-wrap:anywhere}
   .about-header-inner{grid-template-columns:minmax(0,1fr) 330px;gap:35px}
   .about-framed-photo img{height:215px}
   .about-sidebar{position:static;max-width:480px;width:100%}
-  .about-nonprofit-inner{grid-template-columns:1fr 1fr;padding:55px 0;gap:30px}
+  .about-nonprofit-inner{grid-template-columns:1fr 1fr;padding-block:55px;gap:30px}
   .about-nonprofit-inner .button{grid-column:1/-1;width:max-content}
   .contact-header-inner{grid-template-columns:minmax(0,1fr) 280px;gap:38px}
   .contact-feature{height:350px}
@@ -559,6 +562,12 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.055em;line-h
   .author-books-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
+  .about-header-inner,.about-nonprofit-inner{grid-template-columns:minmax(0,1fr);gap:25px}
+  .about-framed-photo img{height:auto;aspect-ratio:16/9}
+  .about-podcast-banner a{width:100%}
+  .about-aside{padding:20px}
+  .about-principles li{padding:13px 12px 13px 32px}
+  .about-principles li::before{left:10px}
   .section.container{padding-inline:clamp(14px,3vw,40px)}
   .news-header-inner{grid-template-columns:minmax(0,1fr);gap:0}
   .news-header-inner>div{min-width:0;padding:25px 0 8px}
@@ -647,7 +656,7 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.055em;line-h
   .about-article blockquote{padding:24px 22px;font-size:21px}
   .about-cv-action{padding-bottom:55px}
   .about-cv-action .button{width:100%}
-  .about-nonprofit-inner{grid-template-columns:1fr;padding:48px 0}
+  .about-nonprofit-inner{padding-block:48px}
   .about-nonprofit-inner .button{grid-column:auto;width:100%}
   .author-page-header-inner{grid-template-columns:1fr;gap:0}
   .author-header-copy{padding:25px 0 28px}
